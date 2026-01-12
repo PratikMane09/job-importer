@@ -1,0 +1,22 @@
+# This created for my refrence iwant to check that on server docker will run or not
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:latest
+    container_name: job_importer_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=job_importer
+
+  redis:
+    image: redis:latest
+    container_name: job_importer_redis
+    ports:
+      - "6379:6379"
+
+volumes:
+  mongodb_data:
